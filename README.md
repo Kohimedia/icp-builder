@@ -27,14 +27,39 @@ a purchase, and who to disqualify.
 Trigger phrases: "who should we sell to", "define our ICP", "our outbound is not working",
 "which segment first", "build an ideal customer profile".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/icp-builder` | `.claude/skills/icp-builder` |
+| OpenAI Codex | `~/.agents/skills/icp-builder` | `.agents/skills/icp-builder` |
+| OpenCode | `~/.config/opencode/skills/icp-builder` | `.opencode/skills/icp-builder` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/icp-builder.git ~/.claude/skills/icp-builder
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/icp-builder.git ~/.agents/skills/icp-builder
+```
+
+Older Codex builds read `~/.codex/skills/icp-builder` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -94,7 +119,7 @@ directors, check whether stock reconciliation is a named pain in the last two in
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: passed 10/10 cases (mean score 91.8) on 2026-12-06.
+Status: passed 9/10 cases (mean score 88.3) on 2026-12-06.
 
 ## Regional notes
 
